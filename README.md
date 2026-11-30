@@ -1,8 +1,21 @@
-# Perspectiva
+<h1 align="center">Perspectiva</h1>
+
+<p align="center"><b>Compare versions of causal loop diagrams from participatory workshops.</b></p>
+
+<p align="center">比较参与式工作坊中的因果回路图版本。</p>
+
+<p align="center">
+  <a href="https://perspectiva.songhai.site">Live app / 在线应用</a> ·
+  <a href="https://github.com/SonghaiFan/cytocausal">Cytocausal</a>
+</p>
 
 Compares versions of causal loop diagrams from participatory workshops. Pick a participant, then view their first and final diagrams side by side with matching nodes in the same place, or switch between them on one graph.
 
+比较参与式工作坊中的因果回路图版本。选择一位参与者，即可并排对照其初版与终版图（对应节点保持在相同位置），或在同一张图上切换对比。
+
 This independent application uses the versioned [Cytocausal library](https://github.com/SonghaiFan/cytocausal) as installed dependencies:
+
+这是一个独立应用，直接以版本化依赖的方式使用 [Cytocausal 库](https://github.com/SonghaiFan/cytocausal)：
 
 ```sh
 npm ci
@@ -11,31 +24,45 @@ npm run dev
 
 Open `http://localhost:3100`. Add `?dataset=expert_9` to open a dataset, and `?debug=1` to show the dataset selector.
 
-## Data
+打开 `http://localhost:3100`。加上 `?dataset=expert_9` 可打开指定数据集，加上 `?debug=1` 可显示数据集选择器。
+
+## Data / 数据
 
 `data/datasets.json` is generated from the original Perspectiva project:
+
+`data/datasets.json` 由原 Perspectiva 项目生成：
 
 ```sh
 CYTOCAUSAL_PERSPECTIVA=/path/to/perspectiva npm run import-data
 ```
 
-## Tests
+## Tests / 测试
 
 `npm run test:e2e` runs the browser tests against a production build, so run `npm run build` first. They need Chrome installed.
 
-## Library dependency
+`npm run test:e2e` 会基于生产构建运行浏览器测试，因此请先执行 `npm run build`。测试需要本机安装 Chrome。
+
+## Library dependency / 依赖库
 
 The three `@cytocausal/*` packages are pinned to the public Cytocausal `v0.1.0-alpha.1` GitHub Release tarballs. The lockfile records their integrity and overrides keep transitive Cytocausal dependencies on the same release. No sibling checkout, workspace link, or copied library source is needed. These packages are not yet published on npm.
 
-## Deployment
+三个 `@cytocausal/*` 包均固定指向公开的 Cytocausal `v0.1.0-alpha.1` GitHub Release tarball。lockfile 记录了它们的完整性校验，overrides 确保传递依赖也保持在同一版本，不需要同级目录检出、workspace 链接或复制库源码。这些包尚未发布到 npm。
+
+## Deployment / 部署
 
 Production: https://perspectiva.songhai.site
 
+线上地址：https://perspectiva.songhai.site
+
 Vercel builds this repository from its root with Node 22, `npm ci`, and `npm run build`. The documentation link defaults to https://cytocausal.songhai.site; `NEXT_PUBLIC_DOCS_URL` can override it.
 
-## History
+Vercel 在仓库根目录使用 Node 22、`npm ci` 和 `npm run build` 进行构建。文档链接默认指向 https://cytocausal.songhai.site，可通过 `NEXT_PUBLIC_DOCS_URL` 覆盖。
+
+## History / 历史
 
 Extracted with `git subtree split` from `SonghaiFan/cytocausal` at `e3c8c8fbef81a8a3c40dff539c02c8cccef9abf4`, preserving this application's commit history, data and browser tests.
+
+通过 `git subtree split` 从 `SonghaiFan/cytocausal` 的 `e3c8c8fbef81a8a3c40dff539c02c8cccef9abf4` 提交中拆分而来，保留了该应用的提交历史、数据与浏览器测试。
 
 ---
 
