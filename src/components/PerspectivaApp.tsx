@@ -2,6 +2,7 @@
 import {
   changeMarks,
   diffSnapshots,
+  getCounterparts,
   listContributors,
   type CausalDataset,
   type CausalEdge,
@@ -339,6 +340,8 @@ export function PerspectivaApp({ datasetId }: { datasetId?: string; debug?: bool
         />
         <SelectionPanel graph={active} snapshot={activeSnapshot} />
 
+        {!combined && <TermCrosswalk dataset={dataset} />}
+
         <LoopSearchControls>
         {shownVersions.map((id) => { const snapshot = snapshotOf(id); return (
           <SnapshotCycles bare
@@ -380,4 +383,26 @@ export function PerspectivaApp({ datasetId }: { datasetId?: string; debug?: bool
 function SnapshotCycles(props: React.ComponentProps<typeof LoopList>) {
   const search = useLoopSearch(props.snapshot!);
   return <LoopList {...props} loops={search.loops} complete={search.complete} status={search.status} elapsedMs={search.elapsedMs} error={search.error} onCancel={search.cancel} />;
+}
+
+/** Group the participant's original terms by the workshop's recorded final term. */
+function TermCrosswalk({ dataset }: { dataset: CausalDataset }) {
+  const original = dataset.snapshots[0];
+  const final = dataset.snapshots[dataset.snapshots.length - 1];
+  const matches = getCounterparts(dataset, final.id, original.id);
+  const originalLabels = new Map(original.nodes.map((node) => [node.id, node.label]));
+  return (
+    <details className="cc-panel cc-disclosure">
+      <summary>Trace workshop terminology</summary>
+      <p className="cc-muted">Each final term is followed by the participant’s original wording.</p>
+      <dl className="cc-block">
+        {final.nodes.filter((node) => matches[node.id]?.length).map((node) => (
+          <div key={node.id} className="mb-3">
+            <dt className="font-semibold">{node.label}</dt>
+            {matches[node.id].map((id) => <dd className="pl-3" key={id}>{originalLabels.get(id)}</dd>)}
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
 }

@@ -527,3 +527,14 @@ test("hovering other nodes does not recompute a committed selection", async ({ p
   // Pointer hit-testing may read a few styles; a graph-wide fade scans thousands.
   expect(result.reads).toBeLessThan(100);
 });
+
+test("traces a merged workshop term to both original terms", async ({ page }) => {
+  await page.goto("/?dataset=advocate_7");
+  const panel = page.locator("details").filter({ has: page.getByText("Trace workshop terminology", { exact: true }) });
+  await panel.locator("summary").click();
+  const merged = panel.locator("dl > div").filter({ hasText: "Legal permission to use data" });
+  await expect(merged.locator("dd")).toHaveCount(2);
+  await expect(merged).toContainText("Exemptions in different acts");
+  await page.getByLabel("Dataset").selectOption("workshop");
+  await expect(panel).toHaveCount(0);
+});
